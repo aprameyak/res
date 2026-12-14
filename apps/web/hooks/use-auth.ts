@@ -5,19 +5,6 @@ import { authApi } from "@/lib/api";
 import { useAuthStore } from "@/lib/store";
 import { toast } from "sonner";
 
-/**
- * Auth actions and session state for the signed-in user.
- * @returns {{
- *   user: object | null,
- *   isAuthenticated: boolean,
- *   login: Function,
- *   loginPending: boolean,
- *   register: Function,
- *   registerPending: boolean,
- *   logout: Function,
- *   updateProfile: Function
- * }}
- */
 export function useAuth() {
   const { user, isAuthenticated, setAuth, clearAuth, updateUser } = useAuthStore();
   const router = useRouter();

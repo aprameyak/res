@@ -4,17 +4,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { resumesApi } from "@/lib/api";
 import { toast } from "sonner";
 
-/**
- * Upload a resume file or builder content and track progress.
- * @returns {{
- *   upload: (file: File) => Promise<unknown>,
- *   uploadFromBuilder: (content: string) => Promise<unknown>,
- *   isUploading: boolean,
- *   isEvaluatingBuilder: boolean,
- *   progress: number,
- *   reset: () => void
- * }}
- */
 export function useUpload() {
   const [progress, setProgress] = useState(0);
   const qc = useQueryClient();
