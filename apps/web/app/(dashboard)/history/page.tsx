@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ScoreOverview } from "@/components/dashboard/score-overview";
+import { EmptyAnalyses } from "@/components/dashboard/empty-analyses";
 import { CategoryBreakdown } from "@/components/dashboard/category-breakdown";
 import { StrengthsWeaknesses } from "@/components/dashboard/strengths-weaknesses";
 import { GitHubSummary } from "@/components/dashboard/github-summary";
@@ -51,9 +52,7 @@ export default function HistoryPage() {
       </div>
 
       {evaluations.length === 0 && (
-        <div className="flex h-48 items-center justify-center text-sm text-muted-foreground">
-          No evaluations yet. Upload a resume to get started.
-        </div>
+        <EmptyAnalyses message="No evaluations yet. Upload a resume to get started." />
       )}
 
       <div className="space-y-2">

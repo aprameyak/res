@@ -1,4 +1,5 @@
 "use client";
+import { EmptyAnalyses } from "@/components/dashboard/empty-analyses";
 import { cn, scoreGrade } from "@/lib/utils";
 import type { Evaluation } from "@/types/api";
 import { MAX_TOTAL_SCORE } from "@/types/api";
@@ -10,6 +11,9 @@ interface ScoreOverviewProps {
 }
 
 export function ScoreOverview({ evaluation, previousScore }: ScoreOverviewProps) {
+  if (evaluation.total_score == null && !evaluation.scores) {
+    return <EmptyAnalyses message="No score yet. Upload a resume to see your overview." />;
+  }
   const total = evaluation.total_score ?? 0;
   const percentage = (total / MAX_TOTAL_SCORE) * 100;
   const circumference = 2 * Math.PI * 54;
