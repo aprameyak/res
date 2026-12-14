@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
+import { EmptyAnalyses } from "@/components/dashboard/empty-analyses";
 import { cn, formatDateTime, scoreColor } from "@/lib/utils";
 import type { Evaluation } from "@/types/api";
-import { FileText, Loader2, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { Loader2, CheckCircle2, XCircle, Clock } from "lucide-react";
 
 interface RecentAnalysesProps {
   evaluations: Evaluation[];
@@ -18,12 +19,7 @@ const STATUS_CONFIG = {
 
 export function RecentAnalyses({ evaluations }: RecentAnalysesProps) {
   if (evaluations.length === 0) {
-    return (
-      <div className="flex flex-col items-center gap-3 py-12 text-center">
-        <FileText className="h-10 w-10 text-muted-foreground/40" />
-        <p className="text-sm text-muted-foreground">No analyses yet. Upload your first resume!</p>
-      </div>
-    );
+    return <EmptyAnalyses />;
   }
 
   return (

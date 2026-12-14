@@ -12,6 +12,7 @@ import { ScoreTimeline } from "@/components/dashboard/score-timeline";
 import { StrengthsWeaknesses } from "@/components/dashboard/strengths-weaknesses";
 import { GitHubSummary } from "@/components/dashboard/github-summary";
 import { RecentAnalyses } from "@/components/dashboard/recent-analyses";
+import { EmptyAnalyses } from "@/components/dashboard/empty-analyses";
 import Link from "next/link";
 import { FileText } from "lucide-react";
 
@@ -34,16 +35,13 @@ export default function DashboardPage() {
   if (!latestEval) {
     return (
       <div className="flex h-full flex-col items-center justify-center gap-6 text-center">
-        <div className="space-y-3">
-          <FileText className="mx-auto h-16 w-16 text-muted-foreground/40" />
+        <div className="w-full max-w-md space-y-3">
           <h2 className="text-xl font-semibold">
             Welcome{user?.full_name ? `, ${user.full_name.split(" ")[0]}` : ""}
           </h2>
-          <p className="max-w-md text-sm text-muted-foreground">
-            Open your resume workspace to edit, score, tailor, and export in one place.
-          </p>
+          <EmptyAnalyses message="Open your resume workspace or upload a resume to score it." />
           <Link href="/resume">
-            <Button size="lg" className="mt-2">
+            <Button size="lg" variant="outline" className="mt-2">
               <FileText className="mr-2 h-4 w-4" />
               Open My Resume
             </Button>
