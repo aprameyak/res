@@ -3,6 +3,10 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { evaluationsApi } from "@/lib/api";
 import { toast } from "sonner";
 
+/**
+ * Load the signed-in user's evaluations.
+ * @returns {import("@tanstack/react-query").UseQueryResult} Evaluation list query.
+ */
 export function useEvaluations() {
   return useQuery({
     queryKey: ["evaluations"],
@@ -10,6 +14,11 @@ export function useEvaluations() {
   });
 }
 
+/**
+ * Load one evaluation and poll while it is still running.
+ * @param {string} id Evaluation id.
+ * @returns {import("@tanstack/react-query").UseQueryResult} Evaluation query.
+ */
 export function useEvaluation(id: string) {
   return useQuery({
     queryKey: ["evaluations", id],
@@ -23,6 +32,10 @@ export function useEvaluation(id: string) {
   });
 }
 
+/**
+ * Start an evaluation for a resume id.
+ * @returns {import("@tanstack/react-query").UseMutationResult} Trigger mutation.
+ */
 export function useTriggerEvaluation() {
   const qc = useQueryClient();
   return useMutation({
@@ -37,6 +50,10 @@ export function useTriggerEvaluation() {
   });
 }
 
+/**
+ * Compare two evaluations by id.
+ * @returns {import("@tanstack/react-query").UseMutationResult} Compare mutation.
+ */
 export function useCompare() {
   return useMutation({
     mutationFn: ({ idA, idB }: { idA: string; idB: string }) =>
@@ -47,6 +64,10 @@ export function useCompare() {
   });
 }
 
+/**
+ * Score a resume against a job description.
+ * @returns {import("@tanstack/react-query").UseMutationResult} Job match mutation.
+ */
 export function useJobMatch() {
   const qc = useQueryClient();
   return useMutation({
