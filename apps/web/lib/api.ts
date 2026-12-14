@@ -10,6 +10,38 @@ import type {
   JobMatch,
 } from "@/types/api";
 
+export type {
+  AuthTokens,
+  User,
+  Resume,
+  ResumeListResponse,
+  Evaluation,
+  EvaluationListResponse,
+  CompareResult,
+  JobMatch,
+  CategoryScore,
+  Scores,
+  BonusPoints,
+  Deductions,
+  EvaluationStatus,
+  ResumeStatus,
+  ParsedResume,
+  GitHubProfile,
+  GitHubRepo,
+  GitHubData,
+  CategoryDiff,
+} from "@/types/api";
+
+export type RegisterPayload = { email: string; password: string; full_name?: string };
+export type LoginPayload = { email: string; password: string };
+export type ProfileUpdatePayload = { full_name?: string; github_url?: string };
+export type JobMatchPayload = {
+  resume_id: string;
+  job_description: string;
+  job_title?: string;
+  company?: string;
+};
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 export const api = axios.create({
@@ -76,28 +108,36 @@ api.interceptors.response.use(
 );
 
 export const authApi = {
-  register: (data: { email: string; password: string; full_name?: string }) =>
+  /** Create an account and return session tokens plus the new user. */
+  register: (data: RegisterPayload): Promise<AuthTokens> =>
     api.post<AuthTokens>("/auth/register", data).then((r) => r.data),
 
-  login: (data: { email: string; password: string }) =>
+  /** Sign in with email and password and return session tokens. */
+  login: (data: LoginPayload): Promise<AuthTokens> =>
     api.post<AuthTokens>("/auth/login", data).then((r) => r.data),
 
+  /** End the current session on the server. */
   logout: () => api.post("/auth/logout"),
 
-  me: () => api.get<User>("/auth/me").then((r) => r.data),
+  /** Load the signed-in user profile. */
+  me: (): Promise<User> => api.get<User>("/auth/me").then((r) => r.data),
 
-  updateProfile: (data: { full_name?: string; github_url?: string }) =>
+  /** Update the signed-in user's name or GitHub URL. */
+  updateProfile: (data: ProfileUpdatePayload): Promise<User> =>
     api.patch<User>("/auth/me", data).then((r) => r.data),
 
+  /** Request a password reset email for the given address. */
   forgotPassword: (email: string) =>
     api.post("/auth/forgot-password", { email }),
 
+  /** Set a new password using a reset token. */
   resetPassword: (token: string, new_password: string) =>
     api.post("/auth/reset-password", { token, new_password }),
 };
 
 export const resumesApi = {
-  upload: (file: File, onProgress?: (pct: number) => void) => {
+  /** Upload a resume file and report progress as a percentage. */
+  upload: (file: File, onProgress?: (pct: number) => void): Promise<Resume> => {
     const form = new FormData();
     form.append("file", file);
     return api
@@ -112,32 +152,41 @@ export const resumesApi = {
       .then((r) => r.data);
   },
 
-  uploadFromBuilder: (content: string, filename = "resume.pdf") =>
+  /** Create a resume from builder text. */
+  uploadFromBuilder: (content: string, filename = "resume.pdf"): Promise<Resume> =>
     api
       .post<Resume>("/resumes/from-builder", { content, filename })
       .then((r) => r.data),
 
-  list: (skip = 0, limit = 50) =>
+  /** List the signed-in user's resumes. */
+  list: (skip = 0, limit = 50): Promise<ResumeListResponse> =>
     api.get<ResumeListResponse>("/resumes", { params: { skip, limit } }).then((r) => r.data),
 
-  get: (id: string) => api.get<Resume>(`/resumes/${id}`).then((r) => r.data),
+  /** Load one resume by id. */
+  get: (id: string): Promise<Resume> => api.get<Resume>(`/resumes/${id}`).then((r) => r.data),
 
+  /** Delete one resume by id. */
   delete: (id: string) => api.delete(`/resumes/${id}`),
 
-  getEvaluations: (resumeId: string) =>
+  /** List evaluations for one resume. */
+  getEvaluations: (resumeId: string): Promise<Evaluation[]> =>
     api.get<Evaluation[]>(`/resumes/${resumeId}/evaluations`).then((r) => r.data),
 };
 
 export const evaluationsApi = {
-  list: (skip = 0, limit = 50) =>
+  /** List the signed-in user's evaluations. */
+  list: (skip = 0, limit = 50): Promise<EvaluationListResponse> =>
     api.get<EvaluationListResponse>("/evaluations", { params: { skip, limit } }).then((r) => r.data),
 
-  get: (id: string) => api.get<Evaluation>(`/evaluations/${id}`).then((r) => r.data),
+  /** Load one evaluation by id. */
+  get: (id: string): Promise<Evaluation> => api.get<Evaluation>(`/evaluations/${id}`).then((r) => r.data),
 
-  trigger: (resumeId: string) =>
+  /** Start an evaluation for a resume. */
+  trigger: (resumeId: string): Promise<Evaluation> =>
     api.post<Evaluation>(`/evaluations/trigger/${resumeId}`).then((r) => r.data),
 
-  compare: (idA: string, idB: string) =>
+  /** Compare two evaluations. */
+  compare: (idA: string, idB: string): Promise<CompareResult> =>
     api
       .post<CompareResult>("/evaluations/compare", {
         evaluation_id_a: idA,
@@ -145,16 +194,14 @@ export const evaluationsApi = {
       })
       .then((r) => r.data),
 
-  jobMatch: (data: {
-    resume_id: string;
-    job_description: string;
-    job_title?: string;
-    company?: string;
-  }) => api.post<JobMatch>("/evaluations/job-match", data).then((r) => r.data),
+  /** Score a resume against a job description. */
+  jobMatch: (data: JobMatchPayload): Promise<JobMatch> =>
+    api.post<JobMatch>("/evaluations/job-match", data).then((r) => r.data),
 };
 
 export const reportsApi = {
-  download: async (evaluationId: string, candidateName: string) => {
+  /** Download the PDF report for an evaluation. */
+  download: async (evaluationId: string, candidateName: string): Promise<void> => {
     const response = await api.get(`/reports/${evaluationId}/download`, {
       responseType: "blob",
     });
