@@ -1,5 +1,6 @@
 # res.me
 
+![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-339933?logo=node.js&logoColor=white&style=for-the-badge)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white&style=for-the-badge)
 ![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white&style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white&style=for-the-badge)
@@ -31,3 +32,12 @@
 - **AI**: Google Gemini API
 - **Export**: LaTeX PDF pipeline
 - **Infrastructure**: Docker Compose, Turborepo
+
+## System Requirements
+
+- **Node.js**: `>=20.0.0` (see `engines.node` in `package.json`)
+- **npm**: `10.8.2+` (`packageManager` in `package.json`)
+- **Python**: `3.11+` (for FastAPI backend and Celery workers)
+- **PostgreSQL & Redis**: Required for persistence and background evaluation queues
+- **Docker & Docker Compose**: Recommended for running the full stack locally
+- **LaTeX (`pdflatex` / TeX Live)**: Required for PDF resume export when running outside Docker
