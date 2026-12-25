@@ -1,5 +1,6 @@
 import type { ContactInfo, ResumeDocument, ResumeSection } from "../../shared/src/types/resume";
 
+/** Escapes LaTeX special characters in user text. */
 function escapeLatex(text: string): string {
   return text
     .replace(/\\/g, "\\textbackslash{}")
@@ -8,6 +9,7 @@ function escapeLatex(text: string): string {
     .replace(/\^/g, "\\textasciicircum{}");
 }
 
+/** Builds an underlined link, adding https:// when missing. Empty without a URL. */
 function formatContactLink(label: string, url?: string): string {
   if (!url?.trim()) return "";
   const href = url.startsWith("http") ? url : `https://${url}`;
