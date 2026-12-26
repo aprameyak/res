@@ -41,3 +41,15 @@
 - **PostgreSQL & Redis**: Required for persistence and background evaluation queues
 - **Docker & Docker Compose**: Recommended for running the full stack locally
 - **LaTeX (`pdflatex` / TeX Live)**: Required for PDF resume export when running outside Docker
+
+## Local Development
+
+```bash
+cp .env.example .env    # set SECRET_KEY and GEMINI_API_KEY
+docker compose up --build -d postgres redis api worker
+docker compose exec api alembic upgrade head
+npm install
+npm run dev --workspace web
+```
+
+The API runs on http://localhost:8000 and the web app on http://localhost:3000.
