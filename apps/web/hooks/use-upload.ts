@@ -1,10 +1,19 @@
 "use client";
 import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { resumesApi } from "@/lib/api";
+import { resumesApi, type Resume } from "@/lib/api";
 import { toast } from "sonner";
 
-export function useUpload() {
+interface UseUploadResult {
+  upload: (file: File) => Promise<Resume>;
+  uploadFromBuilder: (content: string) => Promise<Resume>;
+  isUploading: boolean;
+  isEvaluatingBuilder: boolean;
+  progress: number;
+  reset: () => void;
+}
+
+export function useUpload(): UseUploadResult {
   const [progress, setProgress] = useState(0);
   const qc = useQueryClient();
 
