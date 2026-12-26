@@ -27,8 +27,8 @@ const documentSchema = z.object({
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
-    const parsed = documentSchema.safeParse(body.document);
+    const body = await request.json().catch(() => null);
+    const parsed = documentSchema.safeParse(body?.document);
     if (!parsed.success) {
       return NextResponse.json({ error: "Invalid resume document" }, { status: 400 });
     }
