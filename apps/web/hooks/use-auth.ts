@@ -1,11 +1,34 @@
 "use client";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  type UseMutateFunction,
+} from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { authApi } from "@/lib/api";
+import {
+  authApi,
+  type AuthTokens,
+  type LoginPayload,
+  type ProfileUpdatePayload,
+  type RegisterPayload,
+  type User,
+} from "@/lib/api";
 import { useAuthStore } from "@/lib/store";
 import { toast } from "sonner";
 
-export function useAuth() {
+interface UseAuthResult {
+  user: User | null;
+  isAuthenticated: boolean;
+  login: UseMutateFunction<AuthTokens, Error, LoginPayload>;
+  loginPending: boolean;
+  register: UseMutateFunction<AuthTokens, Error, RegisterPayload>;
+  registerPending: boolean;
+  logout: UseMutateFunction<unknown, Error, void>;
+  updateProfile: UseMutateFunction<User, Error, ProfileUpdatePayload>;
+}
+
+export function useAuth(): UseAuthResult {
   const { user, isAuthenticated, setAuth, clearAuth, updateUser } = useAuthStore();
   const router = useRouter();
   const qc = useQueryClient();
