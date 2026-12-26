@@ -24,7 +24,7 @@ class Settings(BaseSettings):
     S3_ENDPOINT_URL: Optional[str] = None
 
     GEMINI_API_KEY: Optional[str] = None
-    DEFAULT_MODEL: str = "gemini-2.0-flash"
+    DEFAULT_MODEL: str = "gemini-3.8-flash"
     LLM_PROVIDER: str = "gemini"
 
     GITHUB_TOKEN: Optional[str] = None
