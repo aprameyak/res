@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { complete } from "../../../lib/llm";
 
 const requestSchema = z.object({
   content: z.string().min(1),
@@ -14,11 +15,6 @@ interface Suggestion {
 }
 
 export async function POST(request: Request) {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_AI_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ error: "GEMINI_API_KEY not configured" }, { status: 503 });
-  }
-
   try {
     const body = await request.json().catch(() => null);
     const parsed = requestSchema.safeParse(body);
@@ -36,26 +32,7 @@ ${content}
 
 Return ONLY a valid JSON array, no markdown fences.`;
 
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: "application/json" },
-        }),
-      }
-    );
-
-    if (!res.ok) {
-      const err = await res.text();
-      console.error("Gemini error:", err);
-      return NextResponse.json({ error: "AI service unavailable" }, { status: 502 });
-    }
-
-    const json = await res.json();
-    const text = json.candidates?.[0]?.content?.parts?.[0]?.text ?? "[]";
+    const text = await complete(prompt);
     const suggestions: Suggestion[] = JSON.parse(text);
 
     return NextResponse.json({ data: suggestions });
