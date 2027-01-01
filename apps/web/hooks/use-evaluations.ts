@@ -10,33 +10,6 @@ export function useEvaluations() {
   });
 }
 
-export function useEvaluation(id: string) {
-  return useQuery({
-    queryKey: ["evaluations", id],
-    queryFn: () => evaluationsApi.get(id),
-    enabled: !!id,
-    refetchInterval: (query) => {
-      const status = query.state.data?.status;
-      if (status === "pending" || status === "processing") return 3000;
-      return false;
-    },
-  });
-}
-
-export function useTriggerEvaluation() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: evaluationsApi.trigger,
-    onSuccess: (data) => {
-      qc.invalidateQueries({ queryKey: ["evaluations"] });
-      toast.success("Evaluation started");
-    },
-    onError: () => {
-      toast.error("Failed to trigger evaluation");
-    },
-  });
-}
-
 export function useCompare() {
   return useMutation({
     mutationFn: ({ idA, idB }: { idA: string; idB: string }) =>

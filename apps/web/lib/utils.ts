@@ -38,13 +38,6 @@ export function scoreColor(score: number, max: number): string {
   return "text-red-500";
 }
 
-export function scoreBg(score: number, max: number): string {
-  const pct = max > 0 ? score / max : 0;
-  if (pct >= 0.75) return "bg-emerald-500";
-  if (pct >= 0.5) return "bg-amber-500";
-  return "bg-red-500";
-}
-
 export function scoreGrade(totalScore: number): string {
   if (totalScore >= 90) return "Exceptional";
   if (totalScore >= 70) return "Strong";
@@ -53,7 +46,3 @@ export function scoreGrade(totalScore: number): string {
   return "Needs Work";
 }
 
-export function truncate(str: string, maxLength: number): string {
-  if (str.length <= maxLength) return str;
-  return str.slice(0, maxLength) + "...";
-}

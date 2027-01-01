@@ -186,5 +186,4 @@ export const SCORE_WEIGHTS = {
   technical_skills: { max: 10, label: "Technical Skills" },
 } as const;
 
-export const MAX_BONUS = 20;
 export const MAX_TOTAL_SCORE = 120;
